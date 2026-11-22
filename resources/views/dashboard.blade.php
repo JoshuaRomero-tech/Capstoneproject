@@ -230,7 +230,7 @@
             <div class="col-md-3">
                 <div class="stat-card stat-blue h-100">
                     <div class="d-flex justify-content-between align-items-center">
-                        <div><div class="stat-label">Document Types Requested</div><div class="stat-value">{{ number_format(array_sum($documentTypesDistribution)) }}</div></div>
+                        <div><div class="stat-label">Documents Requested</div><div class="stat-value">{{ number_format(array_sum($documentTypesDistribution)) }}</div></div>
                         <div class="stat-icon"><i class="bi bi-files"></i></div>
                     </div>
                 </div>
