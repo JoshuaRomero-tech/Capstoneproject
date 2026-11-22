@@ -63,11 +63,25 @@
 
                         <div class="mb-4">
                             <label class="form-label">Purpose <span class="text-danger">*</span></label>
-                            <input type="text" name="purpose" class="form-control @error('purpose') is-invalid @enderror"
-                                   value="{{ old('purpose') }}" required placeholder="e.g., Employment, School requirements, Travel, etc.">
+                            <select name="purpose" class="form-select @error('purpose') is-invalid @enderror" required>
+                                <option value="">-- Select purpose --</option>
+                                <option value="Barangay Certificate" {{ old('purpose') == 'Barangay Certificate' ? 'selected' : '' }}>Barangay Certificate</option>
+                                <option value="Barangay Clearance" {{ old('purpose') == 'Barangay Clearance' ? 'selected' : '' }}>Barangay Clearance</option>
+                                <option value="Special Certification" {{ old('purpose') == 'Special Certification' ? 'selected' : '' }}>Special Certification</option>
+                                <option value="Barangay Attestation" {{ old('purpose') == 'Barangay Attestation' ? 'selected' : '' }}>Barangay Attestation</option>
+                                <option value="Others" {{ old('purpose') == 'Others' ? 'selected' : '' }}>Others</option>
+                            </select>
                             @error('purpose')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
+                            <div id="other-purpose-wrapper" class="mt-3" style="{{ old('purpose') == 'Others' ? '' : 'display: none;' }}">
+                                <label class="form-label">Specify Other Purpose <span class="text-danger">*</span></label>
+                                <input type="text" name="other_purpose" class="form-control @error('other_purpose') is-invalid @enderror"
+                                       value="{{ old('other_purpose') }}" maxlength="255" placeholder="Enter the purpose">
+                                @error('other_purpose')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
                         </div>
 
                         <div class="alert alert-info py-2 mb-4">
@@ -86,4 +100,23 @@
         </div>
     </div>
 </div>
+@push('scripts')
+<script>
+    const purposeSelect = document.querySelector('[name="purpose"]');
+    const otherPurposeWrapper = document.getElementById('other-purpose-wrapper');
+    const otherPurposeInput = document.querySelector('[name="other_purpose"]');
+
+    function toggleOtherPurpose() {
+        const isOther = purposeSelect.value === 'Others';
+        otherPurposeWrapper.style.display = isOther ? '' : 'none';
+        otherPurposeInput.required = isOther;
+        if (!isOther) {
+            otherPurposeInput.value = '';
+        }
+    }
+
+    purposeSelect.addEventListener('change', toggleOtherPurpose);
+    toggleOtherPurpose();
+</script>
+@endpush
 @endsection

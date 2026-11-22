@@ -52,6 +52,8 @@ class DashboardController extends Controller
 
         // Revenue Analytics
         $revenueData = $this->getCertificateRevenue($year);
+        $documentTypesDistribution = $this->getDocumentTypesDistribution($year);
+        $purposeDistribution = $this->getPurposeDistribution($year);
 
         // Quick Insights
         $insights = $this->getQuickInsights();
@@ -82,6 +84,8 @@ class DashboardController extends Controller
             'incidentTypesDistribution',
             'blotterResolutionRate',
             'revenueData',
+            'documentTypesDistribution',
+            'purposeDistribution',
             'insights'
         ));
     }
@@ -295,6 +299,36 @@ class DashboardController extends Controller
         }
 
         return array_values($monthlyRevenue);
+    }
+
+    /**
+     * Get document request totals by certificate type
+     */
+    private function getDocumentTypesDistribution($year)
+    {
+        $distribution = Certificate::whereYear('date_issued', $year)
+            ->groupBy('type')
+            ->selectRaw('type, COUNT(*) as count')
+            ->orderByDesc('count')
+            ->pluck('count', 'type')
+            ->toArray();
+
+        return $distribution ?: ['No requests' => 0];
+    }
+
+    /**
+     * Get certificate requests grouped by purpose
+     */
+    private function getPurposeDistribution($year)
+    {
+        $distribution = Certificate::whereYear('date_issued', $year)
+            ->groupBy('purpose')
+            ->selectRaw('purpose, COUNT(*) as count')
+            ->orderByDesc('count')
+            ->pluck('count', 'purpose')
+            ->toArray();
+
+        return $distribution ?: ['No purpose recorded' => 0];
     }
 
     /**

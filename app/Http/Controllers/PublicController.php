@@ -66,6 +66,14 @@ class PublicController extends Controller
     }
 
     /**
+     * Contact and office information
+     */
+    public function contact()
+    {
+        return view('public.contact');
+    }
+
+    /**
      * Certificate request form
      */
     public function certificateRequest()
@@ -86,7 +94,8 @@ class PublicController extends Controller
         $validatedRequest = $request->validate([
             'resident_name' => 'required|string|max:255',
             'type' => 'required|in:Barangay Clearance,Certificate of Residency,Certificate of Indigency,Business Clearance,Barangay ID',
-            'purpose' => 'required|string|max:255',
+            'purpose' => 'required|in:Barangay Certificate,Barangay Clearance,Special Certification,Barangay Attestation,Others',
+            'other_purpose' => 'required_if:purpose,Others|nullable|string|max:255',
         ]);
 
         $residentName = preg_replace('/\s+/', ' ', trim($validatedRequest['resident_name']));
@@ -103,7 +112,9 @@ class PublicController extends Controller
         $validated = [
             'resident_id' => $resident->id,
             'type' => $validatedRequest['type'],
-            'purpose' => $validatedRequest['purpose'],
+            'purpose' => $validatedRequest['purpose'] === 'Others'
+                ? trim($validatedRequest['other_purpose'])
+                : $validatedRequest['purpose'],
         ];
 
         $validated['issued_by'] = 1; // Default to admin (will be reviewed by staff)

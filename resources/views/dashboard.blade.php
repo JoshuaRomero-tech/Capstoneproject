@@ -38,6 +38,11 @@
     }
     .welcome-banner h4 { font-weight: 700; margin-bottom: 0.25rem; position: relative; }
     .welcome-banner p { opacity: 0.8; margin-bottom: 0; font-size: 0.9rem; position: relative; }
+    .dashboard-topic-card .stat-card {
+        border-radius: 12px;
+    }
+    .stat-card .stat-value { font-size: 1.55rem; }
+    .stat-card .stat-icon { width: 44px; height: 44px; border-radius: 12px; }
 </style>
 
 <div class="welcome-banner">
@@ -93,6 +98,58 @@
 
 <!-- Demographics Analytics -->
 <div class="card mb-4">
+    <div class="card-body border-bottom pb-3">
+        <div class="row g-3">
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <div class="stat-card stat-indigo h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div><div class="stat-label">Total Residents</div><div class="stat-value">{{ number_format($totalResidents) }}</div></div>
+                        <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <div class="stat-card stat-emerald h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div><div class="stat-label">Households</div><div class="stat-value">{{ number_format($totalHouseholds) }}</div></div>
+                        <div class="stat-icon"><i class="bi bi-house-door-fill"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <div class="stat-card stat-blue h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div><div class="stat-label">Male</div><div class="stat-value">{{ number_format($totalMale) }}</div></div>
+                        <div class="stat-icon"><i class="bi bi-gender-male"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <div class="stat-card stat-rose h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div><div class="stat-label">Female</div><div class="stat-value">{{ number_format($totalFemale) }}</div></div>
+                        <div class="stat-icon"><i class="bi bi-gender-female"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <div class="stat-card stat-slate h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div><div class="stat-label">Senior Citizens</div><div class="stat-value">{{ number_format($totalSeniorCitizens) }}</div></div>
+                        <div class="stat-icon"><i class="bi bi-person-wheelchair"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <div class="stat-card stat-orange h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div><div class="stat-label">Registered Voters</div><div class="stat-value">{{ number_format($totalVoters) }}</div></div>
+                        <div class="stat-icon"><i class="bi bi-check2-square"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="card-header d-flex justify-content-between align-items-center">
         <span><i class="bi bi-people me-2"></i>Demographics Analytics</span>
         <span class="badge bg-primary">Population Insights</span>
@@ -150,8 +207,107 @@
     </div>
 </div>
 
+<!-- Revenue Analytics -->
+<div class="card mb-4">
+    <div class="card-body border-bottom pb-3">
+        <div class="row g-3">
+            <div class="col-md-3">
+                <div class="stat-card stat-orange h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div><div class="stat-label">Pending Certificates</div><div class="stat-value">{{ number_format($pendingCertificates) }}</div></div>
+                        <div class="stat-icon"><i class="bi bi-file-earmark-text-fill"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card stat-indigo h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div><div class="stat-label">Certificates This Month</div><div class="stat-value">{{ number_format($certificatesThisMonth) }}</div></div>
+                        <div class="stat-icon"><i class="bi bi-calendar-check-fill"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card stat-blue h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div><div class="stat-label">Document Types Requested</div><div class="stat-value">{{ number_format(array_sum($documentTypesDistribution)) }}</div></div>
+                        <div class="stat-icon"><i class="bi bi-files"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card stat-emerald h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div><div class="stat-label">Certificate Revenue</div><div class="stat-value">₱{{ number_format(array_sum($revenueData), 0) }}</div></div>
+                        <div class="stat-icon"><i class="bi bi-cash-stack"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-file-earmark-text me-2"></i>Certificate Request Analytics</span>
+        <span class="badge bg-success">Total: ₱{{ number_format(array_sum($revenueData), 2) }}</span>
+    </div>
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-12">
+                <h6 class="text-muted small mb-2 fw-semibold">
+                    <i class="bi bi-graph-up-arrow me-1"></i>Monthly Revenue from Certificates ({{ $year }})
+                </h6>
+                <div style="height: 200px;"><canvas id="revenueChart"></canvas></div>
+            </div>
+        </div>
+
+        <hr class="my-3">
+
+        <div class="row g-3">
+            <div class="col-lg-6">
+                <h6 class="text-muted small mb-2 fw-semibold">
+                    <i class="bi bi-file-earmark-bar-graph me-1"></i>Document Types Requested ({{ $year }})
+                </h6>
+                <div style="height: 220px;"><canvas id="documentTypesChart"></canvas></div>
+            </div>
+            <div class="col-lg-6">
+                <h6 class="text-muted small mb-2 fw-semibold">
+                    <i class="bi bi-bullseye me-1"></i>Request Purpose ({{ $year }})
+                </h6>
+                <div style="height: 220px;"><canvas id="purposeChart"></canvas></div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Blotter Incident Analytics -->
 <div class="card mb-4">
+    <div class="card-body border-bottom pb-3">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="stat-card stat-amber h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div><div class="stat-label">Pending Blotters</div><div class="stat-value">{{ number_format($pendingBlotters) }}</div></div>
+                        <div class="stat-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card stat-emerald h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div><div class="stat-label">Resolution Rate</div><div class="stat-value">{{ $blotterResolutionRate }}%</div></div>
+                        <div class="stat-icon"><i class="bi bi-check2-circle"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card stat-orange h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div><div class="stat-label">Unresolved 30+ Days</div><div class="stat-value">{{ number_format($insights['unresolved_blotters_30days']) }}</div></div>
+                        <div class="stat-icon"><i class="bi bi-hourglass-split"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="card-header d-flex justify-content-between align-items-center">
         <span><i class="bi bi-shield-exclamation me-2"></i>Blotter Incident Analytics</span>
         <span class="badge bg-warning">Resolution Rate: {{ $blotterResolutionRate }}%</span>
@@ -174,22 +330,6 @@
                     <canvas id="incidentTypesChart"></canvas>
                 </div>
             </div>
-        </div>
-    </div>
-</div>
-
-<!-- Revenue Analytics -->
-<div class="card mb-4">
-    <div class="card-header d-flex justify-content-between align-items-center">
-        <span><i class="bi bi-currency-dollar me-2"></i>Certificate Revenue Analytics</span>
-        <span class="badge bg-success">Total: ₱{{ number_format(array_sum($revenueData), 2) }}</span>
-    </div>
-    <div class="card-body">
-        <h6 class="text-muted small mb-2 fw-semibold">
-            <i class="bi bi-graph-up-arrow me-1"></i>Monthly Revenue from Certificates ({{ $year }})
-        </h6>
-        <div style="height: 200px;">
-            <canvas id="revenueChart"></canvas>
         </div>
     </div>
 </div>
@@ -248,111 +388,6 @@
                 </div>
             </div>
             @endif
-        </div>
-    </div>
-</div>
-
-<div class="row g-3 mb-4">
-    <div class="col-xl-3 col-md-6">
-        <div class="stat-card stat-indigo">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="stat-label">Total Residents</div>
-                    <div class="stat-value">{{ number_format($totalResidents) }}</div>
-                </div>
-                <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
-            </div>
-        </div>
-    </div>
-    <div class="col-xl-3 col-md-6">
-        <div class="stat-card stat-emerald">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="stat-label">Households</div>
-                    <div class="stat-value">{{ number_format($totalHouseholds) }}</div>
-                </div>
-                <div class="stat-icon"><i class="bi bi-house-door-fill"></i></div>
-            </div>
-        </div>
-    </div>
-    <div class="col-xl-3 col-md-6">
-        <div class="stat-card stat-sky">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="stat-label">Active Officials</div>
-                    <div class="stat-value">{{ number_format($totalOfficials) }}</div>
-                </div>
-                <div class="stat-icon"><i class="bi bi-person-badge-fill"></i></div>
-            </div>
-        </div>
-    </div>
-    <div class="col-xl-3 col-md-6">
-        <div class="stat-card stat-amber">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="stat-label">Pending Blotters</div>
-                    <div class="stat-value">{{ number_format($pendingBlotters) }}</div>
-                </div>
-                <div class="stat-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="row g-3 mb-4">
-    <div class="col-xl-3 col-md-6">
-        <div class="stat-card stat-orange">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="stat-label">Pending Certificates</div>
-                    <div class="stat-value">{{ number_format($pendingCertificates) }}</div>
-                </div>
-                <div class="stat-icon"><i class="bi bi-file-earmark-text-fill"></i></div>
-            </div>
-        </div>
-    </div>
-    <div class="col-xl-3 col-md-6">
-        <div class="stat-card stat-blue">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="stat-label">Male</div>
-                    <div class="stat-value">{{ number_format($totalMale) }}</div>
-                </div>
-                <div class="stat-icon"><i class="bi bi-gender-male"></i></div>
-            </div>
-        </div>
-    </div>
-    <div class="col-xl-3 col-md-6">
-        <div class="stat-card stat-rose">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="stat-label">Female</div>
-                    <div class="stat-value">{{ number_format($totalFemale) }}</div>
-                </div>
-                <div class="stat-icon"><i class="bi bi-gender-female"></i></div>
-            </div>
-        </div>
-    </div>
-    <div class="col-xl-3 col-md-6">
-        <div class="stat-card stat-slate">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="stat-label">Senior Citizens</div>
-                    <div class="stat-value">{{ number_format($totalSeniorCitizens) }}</div>
-                </div>
-                <div class="stat-icon"><i class="bi bi-person-wheelchair"></i></div>
-            </div>
-        </div>
-    </div>
-    <div class="col-xl-3 col-md-6">
-        <div class="stat-card stat-orange">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="stat-label">Registered Voters</div>
-                    <div class="stat-value">{{ number_format($totalVoters) }}</div>
-                </div>
-                <div class="stat-icon"><i class="bi bi-check2-square"></i></div>
-            </div>
         </div>
     </div>
 </div>
@@ -705,6 +740,88 @@ new Chart(revenueCtx, {
             },
             x: {
                 ticks: { font: { size: 10 } }
+            }
+        }
+    }
+});
+
+// 9. Document Types Requested Chart
+const documentTypesCtx = document.getElementById('documentTypesChart');
+new Chart(documentTypesCtx, {
+    type: 'bar',
+    data: {
+        labels: {!! json_encode(array_keys($documentTypesDistribution)) !!},
+        datasets: [{
+            label: 'Requests',
+            data: {!! json_encode(array_values($documentTypesDistribution)) !!},
+            backgroundColor: '#2f9e44',
+            borderRadius: 4,
+            borderSkipped: false,
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+            x: {
+                beginAtZero: true,
+                ticks: { precision: 0, font: { size: 10 } },
+                grid: { color: '#e9ecef' }
+            },
+            y: {
+                ticks: { font: { size: 10 } },
+                grid: { display: false }
+            }
+        }
+    }
+});
+
+// 10. Request Purpose Chart
+const purposeCtx = document.getElementById('purposeChart');
+new Chart(purposeCtx, {
+    type: 'pie',
+    data: {
+        labels: {!! json_encode(array_keys($purposeDistribution)) !!},
+        datasets: [{
+            data: {!! json_encode(array_values($purposeDistribution)) !!},
+            backgroundColor: [
+                '#2f9e44',
+                '#74c476',
+                '#a1d99b',
+                '#4f46e5',
+                '#f59e0b',
+                '#ef4444',
+                '#0ea5e9',
+                '#64748b'
+            ],
+            borderWidth: 2,
+            borderColor: '#ffffff',
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    padding: 12,
+                    usePointStyle: true,
+                    font: { size: 10 }
+                }
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        const total = context.dataset.data.reduce((sum, value) => sum + value, 0);
+                        const percentage = total > 0
+                            ? ((context.parsed / total) * 100).toFixed(1)
+                            : '0.0';
+                        return context.label + ': ' + context.parsed + ' (' + percentage + '%)';
+                    }
+                }
             }
         }
     }

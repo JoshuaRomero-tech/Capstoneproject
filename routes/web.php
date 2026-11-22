@@ -15,6 +15,7 @@ use App\Http\Controllers\PublicController;
 Route::get('/', [PublicController::class, 'home'])->name('public.home');
 Route::get('/community/officials', [PublicController::class, 'officials'])->name('public.officials');
 Route::get('/community/services', [PublicController::class, 'services'])->name('public.services');
+Route::get('/community/contact', [PublicController::class, 'contact'])->name('public.contact');
 Route::get('/community/services/certificate-request', [PublicController::class, 'certificateRequest'])->name('public.certificate-request');
 Route::post('/community/services/certificate-request', [PublicController::class, 'certificateRequestStore'])->name('public.certificate-request.store');
 Route::get('/community/services/file-blotter', [PublicController::class, 'blotterFile'])->name('public.blotter-file');

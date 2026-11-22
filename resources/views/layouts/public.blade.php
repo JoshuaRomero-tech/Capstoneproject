@@ -20,7 +20,11 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--body-bg);
             color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
+        .public-main { flex: 1 0 auto; }
 
         /* ── Navbar ── */
         .public-navbar {
@@ -139,7 +143,7 @@
         /* ── Footer ── */
         .public-footer {
             background: #0f172a; color: rgba(255,255,255,0.5);
-            padding: 2rem 0; margin-top: 3rem; font-size: 0.85rem;
+            padding: 2rem 0; margin-top: auto; font-size: 0.85rem;
         }
         .public-footer a { color: var(--primary-light); text-decoration: none; }
         .public-footer a:hover { color: #fff; }
@@ -155,6 +159,52 @@
         }
         .page-banner h2 { font-weight: 800; position: relative; margin-bottom: 0.25rem; }
         .page-banner p { opacity: 0.6; font-size: 0.9rem; position: relative; margin-bottom: 0; }
+
+        /* ── Contact Page ── */
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(79, 70, 229, 0.10);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .contact-item h6 {
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.25rem;
+        }
+        .contact-item p,
+        .contact-item a {
+            color: #64748b;
+            font-size: 0.875rem;
+            margin-bottom: 0;
+        }
+        .contact-item a {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+        .office-hours {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 1.25rem;
+        }
+        .map-frame {
+            width: 100%;
+            height: 430px;
+            display: block;
+            border: 0;
+            border-radius: 16px;
+        }
     </style>
     @stack('styles')
 </head>
@@ -189,6 +239,11 @@
                             <i class="bi bi-file-earmark-text me-1"></i> Services
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('public.contact') ? 'active' : '' }}" href="{{ route('public.contact') }}">
+                            <i class="bi bi-envelope me-1"></i> Contact
+                        </a>
+                    </li>
                     <li class="nav-item ms-lg-2">
                         <a class="nav-link" href="{{ route('login') }}" style="color: var(--primary-light) !important;">
                             <i class="bi bi-box-arrow-in-right me-1"></i> Staff Login
@@ -200,7 +255,9 @@
     </nav>
 
     {{-- Content --}}
-    @yield('content')
+    <main class="public-main">
+        @yield('content')
+    </main>
 
     {{-- Footer --}}
     <footer class="public-footer">
@@ -216,7 +273,8 @@
                 <div class="col-md-6 text-md-end">
                     <a href="{{ route('public.home') }}" class="me-3">Home</a>
                     <a href="{{ route('public.officials') }}" class="me-3">Officials</a>
-                    <a href="{{ route('public.services') }}">Services</a>
+                    <a href="{{ route('public.services') }}" class="me-3">Services</a>
+                    <a href="{{ route('public.contact') }}">Contact</a>
                 </div>
             </div>
         </div>
