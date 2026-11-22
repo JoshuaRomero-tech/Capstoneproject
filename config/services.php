@@ -43,6 +43,7 @@ return [
             'api_key' => env('SEMAPHORE_API_KEY'),
             'sender_name' => env('SEMAPHORE_SENDER_NAME'),
             'endpoint' => env('SEMAPHORE_API_ENDPOINT', 'https://api.semaphore.co/api/v4/messages'),
+            'verify_ssl' => env('SEMAPHORE_VERIFY_SSL', true),
         ],
     ],
 

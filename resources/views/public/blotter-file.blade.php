@@ -39,29 +39,17 @@
                         <div class="row g-3 mb-3">
                             <div class="col-md-6">
                                 <label class="form-label">Complainant <span class="text-danger">*</span></label>
-                                <select name="complainant_id" class="form-select @error('complainant_id') is-invalid @enderror" required>
-                                    <option value="">-- Select complainant --</option>
-                                    @foreach($residents as $resident)
-                                        <option value="{{ $resident->id }}" {{ old('complainant_id', request('complainant_id')) == $resident->id ? 'selected' : '' }}>
-                                            {{ $resident->full_name }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                                @error('complainant_id')
+                                <input type="text" name="complainant_name" class="form-control @error('complainant_name') is-invalid @enderror"
+                                       value="{{ old('complainant_name') }}" required placeholder="Enter complainant's full name">
+                                @error('complainant_name')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">Respondent <span class="text-danger">*</span></label>
-                                <select name="respondent_id" class="form-select @error('respondent_id') is-invalid @enderror" required>
-                                    <option value="">-- Select respondent --</option>
-                                    @foreach($residents as $resident)
-                                        <option value="{{ $resident->id }}" {{ old('respondent_id') == $resident->id ? 'selected' : '' }}>
-                                            {{ $resident->full_name }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                                @error('respondent_id')
+                                <input type="text" name="respondent_name" class="form-control @error('respondent_name') is-invalid @enderror"
+                                       value="{{ old('respondent_name') }}" required placeholder="Enter respondent's full name">
+                                @error('respondent_name')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>

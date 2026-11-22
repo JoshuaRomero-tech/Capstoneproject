@@ -37,19 +37,13 @@
                         @csrf
 
                         <div class="mb-3">
-                            <label class="form-label">Select Resident <span class="text-danger">*</span></label>
-                            <select name="resident_id" class="form-select @error('resident_id') is-invalid @enderror" required>
-                                <option value="">-- Select your name --</option>
-                                @foreach($residents as $resident)
-                                    <option value="{{ $resident->id }}" {{ old('resident_id', request('resident_id')) == $resident->id ? 'selected' : '' }}>
-                                        {{ $resident->full_name }} — {{ $resident->address }}
-                                    </option>
-                                @endforeach
-                            </select>
-                            @error('resident_id')
+                            <label class="form-label">Resident Name <span class="text-danger">*</span></label>
+                            <input type="text" name="resident_name" class="form-control @error('resident_name') is-invalid @enderror"
+                                   value="{{ old('resident_name') }}" required placeholder="Enter your full name">
+                            @error('resident_name')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
-                            <div class="form-text">If your name is not listed, please visit the barangay hall to register first.</div>
+                            <div class="form-text">Enter your registered name exactly as it appears in the barangay records.</div>
                         </div>
 
                         <div class="mb-3">

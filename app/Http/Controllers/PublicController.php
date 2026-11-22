@@ -83,11 +83,28 @@ class PublicController extends Controller
      */
     public function certificateRequestStore(Request $request)
     {
-        $validated = $request->validate([
-            'resident_id' => 'required|exists:residents,id',
+        $validatedRequest = $request->validate([
+            'resident_name' => 'required|string|max:255',
             'type' => 'required|in:Barangay Clearance,Certificate of Residency,Certificate of Indigency,Business Clearance,Barangay ID',
             'purpose' => 'required|string|max:255',
         ]);
+
+        $residentName = preg_replace('/\s+/', ' ', trim($validatedRequest['resident_name']));
+        $resident = Resident::where('status', 'Active')->get()->first(function ($resident) use ($residentName) {
+            return strcasecmp(trim($resident->full_name), $residentName) === 0;
+        });
+
+        if (!$resident) {
+            return back()
+                ->withInput()
+                ->withErrors(['resident_name' => 'No registered active resident matches that name. Please visit the barangay hall to register first.']);
+        }
+
+        $validated = [
+            'resident_id' => $resident->id,
+            'type' => $validatedRequest['type'],
+            'purpose' => $validatedRequest['purpose'],
+        ];
 
         $validated['issued_by'] = 1; // Default to admin (will be reviewed by staff)
         $validated['amount'] = 0;
@@ -119,18 +136,49 @@ class PublicController extends Controller
      */
     public function blotterFileStore(Request $request)
     {
-        $validated = $request->validate([
-            'complainant_id' => 'required|exists:residents,id',
-            'respondent_id' => 'required|exists:residents,id|different:complainant_id',
+        $validatedRequest = $request->validate([
+            'complainant_name' => 'required|string|max:255',
+            'respondent_name' => 'required|string|max:255',
             'incident_type' => 'required|string|max:100',
             'incident_date' => 'required|date|before_or_equal:today',
             'incident_location' => 'required|string|max:255',
             'narrative' => 'required|string',
         ]);
 
+        $normalizeName = fn ($name) => preg_replace('/\s+/', ' ', trim($name));
+        $findResident = function ($name) use ($normalizeName) {
+            $name = $normalizeName($name);
+
+            return Resident::where('status', 'Active')->get()->first(function ($resident) use ($name) {
+                return strcasecmp(trim($resident->full_name), $name) === 0;
+            });
+        };
+
+        $complainant = $findResident($validatedRequest['complainant_name']);
+        $respondent = $findResident($validatedRequest['respondent_name']);
+
+        if (!$complainant) {
+            return back()->withInput()->withErrors(['complainant_name' => 'No registered active resident matches that complainant name.']);
+        }
+
+        if (!$respondent) {
+            return back()->withInput()->withErrors(['respondent_name' => 'No registered active resident matches that respondent name.']);
+        }
+
+        if ($complainant->id === $respondent->id) {
+            return back()->withInput()->withErrors(['respondent_name' => 'The complainant and respondent must be different people.']);
+        }
+
+        $validated = [
+            'complainant_id' => $complainant->id,
+            'respondent_id' => $respondent->id,
+            'incident_type' => $validatedRequest['incident_type'],
+            'incident_date' => $validatedRequest['incident_date'],
+            'incident_location' => $validatedRequest['incident_location'],
+        ];
+
         // Map narrative to incident_details column
-        $validated['incident_details'] = $validated['narrative'];
-        unset($validated['narrative']);
+        $validated['incident_details'] = $validatedRequest['narrative'];
 
         // Generate case number
         $year = date('Y');

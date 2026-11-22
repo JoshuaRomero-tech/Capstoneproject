@@ -224,25 +224,6 @@
             </li>
         </ul>
 
-        <div class="nav-section">Records</div>
-        <ul class="nav flex-column">
-            <li class="nav-item">
-                <a class="nav-link {{ request()->is('residents*') ? 'active' : '' }}" href="{{ route('residents.index') }}">
-                    <i class="bi bi-people-fill"></i> Residents
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link {{ request()->is('households*') ? 'active' : '' }}" href="{{ route('households.index') }}">
-                    <i class="bi bi-house-door-fill"></i> Households
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link {{ request()->is('officials*') ? 'active' : '' }}" href="{{ route('officials.index') }}">
-                    <i class="bi bi-person-badge-fill"></i> Officials
-                </a>
-            </li>
-        </ul>
-
         <div class="nav-section">Services</div>
         <ul class="nav flex-column">
             <li class="nav-item">
@@ -262,6 +243,25 @@
             <li class="nav-item">
                 <a class="nav-link {{ request()->is('announcements*') ? 'active' : '' }}" href="{{ route('announcements.index') }}">
                     <i class="bi bi-megaphone-fill"></i> Announcements
+                </a>
+            </li>
+        </ul>
+
+        <div class="nav-section">Records</div>
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link {{ request()->is('residents*') ? 'active' : '' }}" href="{{ route('residents.index') }}">
+                    <i class="bi bi-people-fill"></i> Residents
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{ request()->is('households*') ? 'active' : '' }}" href="{{ route('households.index') }}">
+                    <i class="bi bi-house-door-fill"></i> Households
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {{ request()->is('officials*') ? 'active' : '' }}" href="{{ route('officials.index') }}">
+                    <i class="bi bi-person-badge-fill"></i> Officials
                 </a>
             </li>
         </ul>

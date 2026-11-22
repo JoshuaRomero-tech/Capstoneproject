@@ -24,41 +24,6 @@
     </div>
 </section>
 
-{{-- Quick Stats --}}
-<section class="py-5">
-    <div class="container">
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="text-center p-4">
-                    <div style="width: 64px; height: 64px; border-radius: 16px; background: rgba(79,70,229,0.1); color: #4f46e5; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 1rem;">
-                        <i class="bi bi-people-fill"></i>
-                    </div>
-                    <h2 class="fw-800 mb-0" style="color: #4f46e5;">{{ number_format($totalResidents) }}</h2>
-                    <p class="text-muted mb-0">Active Residents</p>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="text-center p-4">
-                    <div style="width: 64px; height: 64px; border-radius: 16px; background: rgba(16,185,129,0.1); color: #10b981; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 1rem;">
-                        <i class="bi bi-house-door-fill"></i>
-                    </div>
-                    <h2 class="fw-800 mb-0" style="color: #10b981;">{{ number_format($totalHouseholds) }}</h2>
-                    <p class="text-muted mb-0">Households</p>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="text-center p-4">
-                    <div style="width: 64px; height: 64px; border-radius: 16px; background: rgba(14,165,233,0.1); color: #0ea5e9; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 1rem;">
-                        <i class="bi bi-person-badge-fill"></i>
-                    </div>
-                    <h2 class="fw-800 mb-0" style="color: #0ea5e9;">{{ number_format($totalOfficials) }}</h2>
-                    <p class="text-muted mb-0">Active Officials</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
 {{-- Announcements --}}
 @if($announcements->count() > 0)
 <section class="py-5" style="background: #fff;">
@@ -159,4 +124,39 @@
     </div>
 </section>
 @endif
+
+{{-- Quick Stats --}}
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="text-center p-4">
+                    <div style="width: 64px; height: 64px; border-radius: 16px; background: rgba(79,70,229,0.1); color: #4f46e5; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 1rem;">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <h2 class="fw-800 mb-0" style="color: #4f46e5;">{{ number_format($totalResidents) }}</h2>
+                    <p class="text-muted mb-0">Active Residents</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center p-4">
+                    <div style="width: 64px; height: 64px; border-radius: 16px; background: rgba(16,185,129,0.1); color: #10b981; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 1rem;">
+                        <i class="bi bi-house-door-fill"></i>
+                    </div>
+                    <h2 class="fw-800 mb-0" style="color: #10b981;">{{ number_format($totalHouseholds) }}</h2>
+                    <p class="text-muted mb-0">Households</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center p-4">
+                    <div style="width: 64px; height: 64px; border-radius: 16px; background: rgba(14,165,233,0.1); color: #0ea5e9; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 1rem;">
+                        <i class="bi bi-person-badge-fill"></i>
+                    </div>
+                    <h2 class="fw-800 mb-0" style="color: #0ea5e9;">{{ number_format($totalOfficials) }}</h2>
+                    <p class="text-muted mb-0">Active Officials</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 @endsection

@@ -91,129 +91,6 @@
     </div>
 </div>
 
-<div class="row g-3 mb-4">
-    <div class="col-xl-3 col-md-6">
-        <div class="stat-card stat-indigo">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="stat-label">Total Residents</div>
-                    <div class="stat-value">{{ number_format($totalResidents) }}</div>
-                </div>
-                <div class="stat-icon">
-                    <i class="bi bi-people-fill"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-xl-3 col-md-6">
-        <div class="stat-card stat-emerald">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="stat-label">Households</div>
-                    <div class="stat-value">{{ number_format($totalHouseholds) }}</div>
-                </div>
-                <div class="stat-icon">
-                    <i class="bi bi-house-door-fill"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-xl-3 col-md-6">
-        <div class="stat-card stat-sky">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="stat-label">Active Officials</div>
-                    <div class="stat-value">{{ number_format($totalOfficials) }}</div>
-                </div>
-                <div class="stat-icon">
-                    <i class="bi bi-person-badge-fill"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-xl-3 col-md-6">
-        <div class="stat-card stat-amber">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="stat-label">Pending Blotters</div>
-                    <div class="stat-value">{{ number_format($pendingBlotters) }}</div>
-                </div>
-                <div class="stat-icon">
-                    <i class="bi bi-exclamation-triangle-fill"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="row g-3 mb-4">
-    <div class="col-xl-3 col-md-6">
-        <div class="stat-card stat-orange">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="stat-label">Pending Certificates</div>
-                    <div class="stat-value">{{ number_format($pendingCertificates) }}</div>
-                </div>
-                <div class="stat-icon">
-                    <i class="bi bi-file-earmark-text-fill"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-xl-3 col-md-6">
-        <div class="stat-card stat-blue">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="stat-label">Male</div>
-                    <div class="stat-value">{{ number_format($totalMale) }}</div>
-                </div>
-                <div class="stat-icon">
-                    <i class="bi bi-gender-male"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-xl-3 col-md-6">
-        <div class="stat-card stat-rose">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="stat-label">Female</div>
-                    <div class="stat-value">{{ number_format($totalFemale) }}</div>
-                </div>
-                <div class="stat-icon">
-                    <i class="bi bi-gender-female"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-xl-3 col-md-6">
-        <div class="stat-card stat-slate">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="stat-label">Senior Citizens</div>
-                    <div class="stat-value">{{ number_format($totalSeniorCitizens) }}</div>
-                </div>
-                <div class="stat-icon">
-                    <i class="bi bi-person-wheelchair"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-xl-3 col-md-6">
-        <div class="stat-card stat-orange">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="stat-label">Registered Voters</div>
-                    <div class="stat-value">{{ number_format($totalVoters) }}</div>
-                </div>
-                <div class="stat-icon">
-                    <i class="bi bi-check2-square"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- Demographics Analytics -->
 <div class="card mb-4">
     <div class="card-header d-flex justify-content-between align-items-center">
@@ -371,6 +248,111 @@
                 </div>
             </div>
             @endif
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-indigo">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-label">Total Residents</div>
+                    <div class="stat-value">{{ number_format($totalResidents) }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-emerald">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-label">Households</div>
+                    <div class="stat-value">{{ number_format($totalHouseholds) }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-house-door-fill"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-sky">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-label">Active Officials</div>
+                    <div class="stat-value">{{ number_format($totalOfficials) }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-person-badge-fill"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-amber">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-label">Pending Blotters</div>
+                    <div class="stat-value">{{ number_format($pendingBlotters) }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-orange">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-label">Pending Certificates</div>
+                    <div class="stat-value">{{ number_format($pendingCertificates) }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-file-earmark-text-fill"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-blue">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-label">Male</div>
+                    <div class="stat-value">{{ number_format($totalMale) }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-gender-male"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-rose">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-label">Female</div>
+                    <div class="stat-value">{{ number_format($totalFemale) }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-gender-female"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-slate">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-label">Senior Citizens</div>
+                    <div class="stat-value">{{ number_format($totalSeniorCitizens) }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-person-wheelchair"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6">
+        <div class="stat-card stat-orange">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="stat-label">Registered Voters</div>
+                    <div class="stat-value">{{ number_format($totalVoters) }}</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-check2-square"></i></div>
+            </div>
         </div>
     </div>
 </div>

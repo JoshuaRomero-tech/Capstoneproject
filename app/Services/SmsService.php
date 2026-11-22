@@ -72,9 +72,13 @@ class SmsService
         }
 
         try {
-            $response = Http::asForm()
-                ->timeout(10)
-                ->post($endpoint, $payload);
+            $request = Http::asForm()->timeout(10);
+
+            if (!config('services.sms.semaphore.verify_ssl', true)) {
+                $request = $request->withoutVerifying();
+            }
+
+            $response = $request->post($endpoint, $payload);
 
             if (!$response->successful()) {
                 Log::error('SMS sending failed at provider.', $context + [
