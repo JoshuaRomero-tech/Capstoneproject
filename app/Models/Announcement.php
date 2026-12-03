@@ -35,11 +35,13 @@ class Announcement extends Model
      */
     public function scopePublished($query)
     {
+        $today = now()->toDateString();
+
         return $query->where('is_active', true)
-            ->where('publish_date', '<=', now()->toDateString())
-            ->where(function ($q) {
+            ->whereDate('publish_date', '<=', $today)
+            ->where(function ($q) use ($today) {
                 $q->whereNull('expiry_date')
-                  ->orWhere('expiry_date', '>=', now()->toDateString());
+                  ->orWhereDate('expiry_date', '>=', $today);
             });
     }
 }

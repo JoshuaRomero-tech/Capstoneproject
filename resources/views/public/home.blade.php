@@ -27,6 +27,27 @@
 {{-- Announcements --}}
 @if($announcements->count() > 0)
 <section class="py-5" style="background: #fff;">
+    <style>
+        .announcement-summary {
+            list-style: none;
+        }
+
+        .announcement-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .announcement-summary::marker {
+            content: '';
+        }
+
+        .announcement-chevron {
+            transition: transform 0.2s ease;
+        }
+
+        details[open] .announcement-chevron {
+            transform: rotate(180deg);
+        }
+    </style>
     <div class="container">
         <div class="text-center mb-4">
             <h2 class="fw-800 mb-2"><i class="bi bi-megaphone me-2"></i>Announcements</h2>
@@ -35,26 +56,15 @@
         <div class="row justify-content-center">
             <div class="col-lg-10">
                 @foreach($announcements as $announcement)
-                <div class="card mb-3" style="border-left: 4px solid {{ $announcement->priority == 'Urgent' ? '#ef4444' : ($announcement->priority == 'Important' ? '#f59e0b' : '#4f46e5') }};">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
-                            <div class="flex-grow-1">
-                                <div class="d-flex align-items-center gap-2 mb-2">
-                                    @if($announcement->priority == 'Urgent')
-                                        <span class="badge bg-danger"><i class="bi bi-exclamation-triangle-fill me-1"></i>Urgent</span>
-                                    @elseif($announcement->priority == 'Important')
-                                        <span class="badge bg-warning text-dark"><i class="bi bi-exclamation-circle-fill me-1"></i>Important</span>
-                                    @endif
-                                    <small class="text-muted">
-                                        <i class="bi bi-calendar3 me-1"></i>{{ $announcement->publish_date->format('M d, Y') }}
-                                    </small>
-                                </div>
-                                <h5 class="fw-700 mb-2" style="color: #0f172a;">{{ $announcement->title }}</h5>
-                                <p class="text-muted mb-0" style="line-height: 1.7;">{{ Str::limit($announcement->content, 200) }}</p>
-                            </div>
-                        </div>
+                <details class="card mb-3" style="border-left: 4px solid {{ $announcement->priority == 'Urgent' ? '#ef4444' : ($announcement->priority == 'Important' ? '#f59e0b' : '#4f46e5') }};">
+                    <summary class="card-body announcement-summary d-flex align-items-center justify-content-between gap-3" style="cursor: pointer;">
+                        <h5 class="fw-700 mb-0" style="color: #0f172a;">{{ $announcement->title }}</h5>
+                        <i class="bi bi-chevron-down announcement-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="card-body border-top">
+                        <p class="mb-0" style="line-height: 1.7; white-space: pre-line;">{{ $announcement->content }}</p>
                     </div>
-                </div>
+                </details>
                 @endforeach
             </div>
         </div>
