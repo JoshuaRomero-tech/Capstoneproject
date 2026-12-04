@@ -210,6 +210,7 @@ class DashboardController extends Controller
         // Initialize all 12 months with zeros for each status
         $statuses = ['Pending', 'Ongoing', 'Resolved', 'Dismissed'];
         $datasets = [];
+        $monthlyTotals = array_fill(0, 12, 0);
 
         foreach ($statuses as $status) {
             $datasets[$status] = array_fill(0, 12, 0);
@@ -218,6 +219,7 @@ class DashboardController extends Controller
         // Fill in actual data
         foreach ($blotters as $blotter) {
             $monthIndex = Carbon::parse($blotter->incident_date)->month - 1; // Convert to 0-indexed
+            $monthlyTotals[$monthIndex]++;
             if (isset($datasets[$blotter->status])) {
                 $datasets[$blotter->status][$monthIndex]++;
             }
@@ -241,6 +243,18 @@ class DashboardController extends Controller
                 'tension' => 0.4,
             ];
         }
+
+        $chartDatasets[] = [
+            'label' => 'Total Incidents',
+            'data' => $monthlyTotals,
+            'borderColor' => '#1d4ed8',
+            'backgroundColor' => '#1d4ed8',
+            'borderWidth' => 3,
+            'borderDash' => [6, 4],
+            'pointRadius' => 4,
+            'pointHoverRadius' => 6,
+            'tension' => 0.4,
+        ];
 
         return $chartDatasets;
     }
